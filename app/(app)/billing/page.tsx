@@ -1,15 +1,18 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
-import { ShoppingCart, Plus, Minus, Trash2, Search, Printer, Save, X } from "lucide-react";
+import { ShoppingCart, Plus, Minus, Trash2, Search, Printer, Save, X, Percent, BadgeDollarSign } from "lucide-react";
 import { toast } from "react-toastify";
 import { Product, BillItem } from "@/types";
+
+type DiscountType = "percent" | "flat";
 
 export default function BillingPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [cart, setCart] = useState<BillItem[]>([]);
   const [search, setSearch] = useState("");
   const [customer, setCustomer] = useState({ name: "", phone: "" });
-  const [discount, setDiscount] = useState(0);
+  const [discountValue, setDiscountValue] = useState(0);
+  const [discountType, setDiscountType] = useState<DiscountType>("percent");
   const [tax, setTax] = useState(0);
   const [paymentMethod, setPaymentMethod] = useState("cash");
   const [note, setNote] = useState("");
@@ -50,9 +53,19 @@ export default function BillingPage() {
   const removeItem = (productId: string) => setCart(cart.filter(c => c.productId !== productId));
 
   const subtotal = cart.reduce((s, c) => s + c.total, 0);
-  const discountAmt = (subtotal * discount) / 100;
+
+  // Compute discount amount based on type
+  const discountAmt = discountType === "percent"
+    ? (subtotal * Math.min(discountValue, 100)) / 100
+    : Math.min(discountValue, subtotal);
+
   const taxAmt = ((subtotal - discountAmt) * tax) / 100;
   const total = subtotal - discountAmt + taxAmt;
+
+  // Label for display
+  const discountLabel = discountType === "percent"
+    ? `Discount (${discountValue}%)`
+    : `Discount (Flat)`;
 
   const handleSave = async () => {
     if (cart.length === 0) { toast.error("Add products to bill"); return; }
@@ -62,8 +75,20 @@ export default function BillingPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          customerName: customer.name, customerPhone: customer.phone,
-          items: cart, subtotal, discount, tax, total, paymentMethod, note
+          customerName: customer.name,
+          customerPhone: customer.phone,
+          items: cart,
+          subtotal,
+          discountValue,
+          discountType,
+          discountAmt,
+          tax,
+          taxAmt,
+          total,
+          paymentMethod,
+          note,
+          // Keep legacy discount field as percent-equiv for bills history display
+          discount: discountType === "percent" ? discountValue : 0,
         })
       });
       const bill = await res.json();
@@ -83,18 +108,17 @@ export default function BillingPage() {
     if (!w) return;
     w.document.write(`<!DOCTYPE html><html><head><title>Bill</title><style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { font-family: 'Courier New', monospace; font-size: 11px; color: #000; background: #fff; padding: 20px; }
+      body { font-family: 'Courier New', monospace; font-size: 11px; color: #000; background: #fff; padding: 20mm; }
       .bill-header { text-align: center; margin-bottom: 16px; border-bottom: 2px solid #000; padding-bottom: 12px; }
       .bill-header h1 { font-size: 22px; font-weight: 900; letter-spacing: 2px; }
       .bill-header p { font-size: 10px; margin-top: 2px; }
-      .bill-meta { display: flex; justify-content: space-between; margin: 12px 0; font-size: 10px; }
-      .bill-meta div { line-height: 1.6; }
+      .bill-meta { display: flex; justify-content: space-between; margin: 12px 0; font-size: 10px; line-height: 1.8; }
       table { width: 100%; border-collapse: collapse; margin: 12px 0; }
       thead tr { border-top: 1px solid #000; border-bottom: 1px solid #000; }
       th { text-align: left; padding: 4px 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
       td { padding: 5px 6px; font-size: 10px; border-bottom: 1px dashed #ccc; }
       th:last-child, td:last-child { text-align: right; }
-      th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: center; }
+      th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { text-align: center; }
       .totals { margin-top: 8px; border-top: 1px solid #000; padding-top: 8px; }
       .totals-row { display: flex; justify-content: space-between; padding: 2px 6px; font-size: 10px; }
       .totals-row.grand { border-top: 2px solid #000; margin-top: 6px; padding-top: 6px; font-size: 14px; font-weight: 900; }
@@ -107,7 +131,8 @@ export default function BillingPage() {
 
   const handleNewBill = () => {
     setCart([]); setSavedBill(null); setCustomer({ name: "", phone: "" });
-    setDiscount(0); setTax(0); setNote(""); setPaymentMethod("cash");
+    setDiscountValue(0); setDiscountType("percent"); setTax(0);
+    setNote(""); setPaymentMethod("cash");
     fetch("/api/products").then(r => r.json()).then(setProducts);
   };
 
@@ -115,13 +140,19 @@ export default function BillingPage() {
 
   return (
     <div className="flex h-screen overflow-hidden">
-      {/* Product list - left */}
+      {/* ── Left: Product list ── */}
       <div className="flex-1 flex flex-col overflow-hidden border-r border-[#1e2130]">
         <div className="px-6 py-4 border-b border-[#1e2130] bg-[#0f1117]">
-          <h2 className="text-white font-semibold flex items-center gap-2 mb-3"><ShoppingCart size={18} className="text-orange-400" /> Select Products</h2>
+          <h2 className="text-white font-semibold flex items-center gap-2 mb-3">
+            <ShoppingCart size={18} className="text-orange-400" /> Select Products
+          </h2>
           <div className="relative">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-            <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search product, SKU, barcode..." className="w-full pl-8 pr-3 py-2 bg-[#13151f] border border-[#1e2130] rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/50" />
+            <input
+              value={search} onChange={e => setSearch(e.target.value)}
+              placeholder="Search product, SKU, barcode..."
+              className="w-full pl-8 pr-3 py-2 bg-[#13151f] border border-[#1e2130] rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/50"
+            />
           </div>
         </div>
 
@@ -161,8 +192,9 @@ export default function BillingPage() {
         </div>
       </div>
 
-      {/* Cart / Bill - right */}
-      <div className="w-[420px] flex flex-col bg-[#0c0e16] overflow-hidden">
+      {/* ── Right: Cart / Bill ── */}
+      <div className="w-[430px] flex flex-col bg-[#0c0e16] overflow-hidden">
+        {/* Customer */}
         <div className="px-5 py-4 border-b border-[#1e2130]">
           <h2 className="text-white font-semibold mb-3">Bill Details</h2>
           <div className="grid grid-cols-2 gap-2">
@@ -194,8 +226,7 @@ export default function BillingPage() {
                         <Minus size={12} />
                       </button>
                       <input
-                        type="number"
-                        value={item.quantity}
+                        type="number" value={item.quantity}
                         onChange={e => updateQty(item.productId, Number(e.target.value))}
                         className="w-10 text-center bg-transparent text-sm text-white focus:outline-none"
                         min={1}
@@ -209,8 +240,7 @@ export default function BillingPage() {
                     <div className="flex items-center gap-1 flex-1">
                       <span className="text-xs text-slate-500">৳</span>
                       <input
-                        type="number"
-                        value={item.price}
+                        type="number" value={item.price}
                         onChange={e => updatePrice(item.productId, Number(e.target.value))}
                         className="w-16 bg-[#0f1117] border border-[#2a2d3e] rounded-md px-1.5 py-1 text-xs text-white focus:outline-none focus:border-orange-500/50"
                       />
@@ -225,33 +255,101 @@ export default function BillingPage() {
 
         {/* Totals & actions */}
         <div className="px-5 py-4 border-t border-[#1e2130] space-y-3">
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className="text-xs text-slate-500 mb-1 block">Discount %</label>
-              <input type="number" value={discount} onChange={e => setDiscount(Number(e.target.value))} min={0} max={100} className={inpCls} />
-            </div>
-            <div>
-              <label className="text-xs text-slate-500 mb-1 block">Tax %</label>
-              <input type="number" value={tax} onChange={e => setTax(Number(e.target.value))} min={0} className={inpCls} />
+
+          {/* Discount row — type toggle + value */}
+          <div>
+            <label className="text-xs text-slate-500 mb-1.5 block">Discount</label>
+            <div className="flex gap-2">
+              {/* Toggle buttons */}
+              <div className="flex bg-[#0f1117] border border-[#2a2d3e] rounded-lg p-0.5 flex-shrink-0">
+                <button
+                  onClick={() => { setDiscountType("percent"); setDiscountValue(0); }}
+                  className={"flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all " +
+                    (discountType === "percent" ? "bg-orange-500 text-white" : "text-slate-400 hover:text-white")}
+                >
+                  <Percent size={11} /> 
+                </button>
+                <button
+                  onClick={() => { setDiscountType("flat"); setDiscountValue(0); }}
+                  className={"flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all " +
+                    (discountType === "flat" ? "bg-orange-500 text-white" : "text-slate-400 hover:text-white")}
+                >
+                  <BadgeDollarSign size={11} /> 
+                </button>
+              </div>
+              {/* Value input */}
+              <div className="relative flex-1">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 pointer-events-none">
+                  {discountType === "percent" ? "%" : "৳"}
+                </span>
+                <input
+                  type="number"
+                  value={discountValue || ""}
+                  onChange={e => {
+                    let v = Number(e.target.value);
+                    if (discountType === "percent") v = Math.min(v, 100);
+                    setDiscountValue(v < 0 ? 0 : v);
+                  }}
+                  placeholder={discountType === "percent" ? "0 – 100" : "Amount"}
+                  min={0}
+                  max={discountType === "percent" ? 100 : undefined}
+                  className={inpCls + " pl-7"}
+                />
+              </div>
+              {/* Live computed amount badge */}
+              {discountAmt > 0 && (
+                <div className="flex items-center px-2.5 bg-red-500/10 border border-red-500/20 rounded-lg text-xs text-red-400 font-medium flex-shrink-0 whitespace-nowrap">
+                  -৳{discountAmt.toFixed(0)}
+                </div>
+              )}
             </div>
           </div>
 
+          {/* Tax */}
           <div>
-            <label className="text-xs text-slate-500 mb-1 block">Payment</label>
+            <label className="text-xs text-slate-500 mb-1 block">Tax %</label>
+            <input type="number" value={tax || ""} onChange={e => setTax(Number(e.target.value))} min={0} placeholder="0" className={inpCls} />
+          </div>
+
+          {/* Payment method */}
+          <div>
+            <label className="text-xs text-slate-500 mb-1 block">Payment Method</label>
             <select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value)} className={inpCls}>
-              {["cash", "card", "mobile banking", "credit"].map(m => <option key={m} value={m}>{m.charAt(0).toUpperCase() + m.slice(1)}</option>)}
+              {["cash", "card", "mobile banking", "credit"].map(m => (
+                <option key={m} value={m}>{m.charAt(0).toUpperCase() + m.slice(1)}</option>
+              ))}
             </select>
           </div>
 
+          {/* Summary */}
           <div className="bg-[#13151f] border border-[#1e2130] rounded-xl p-3 space-y-1.5">
-            <div className="flex justify-between text-sm text-slate-400"><span>Subtotal</span><span>৳{subtotal.toFixed(2)}</span></div>
-            {discount > 0 && <div className="flex justify-between text-sm text-red-400"><span>Discount ({discount}%)</span><span>-৳{discountAmt.toFixed(2)}</span></div>}
-            {tax > 0 && <div className="flex justify-between text-sm text-slate-400"><span>Tax ({tax}%)</span><span>+৳{taxAmt.toFixed(2)}</span></div>}
-            <div className="flex justify-between text-base font-bold text-white border-t border-[#2a2d3e] pt-1.5"><span>Total</span><span className="text-green-400">৳{total.toFixed(2)}</span></div>
+            <div className="flex justify-between text-sm text-slate-400">
+              <span>Subtotal</span><span>৳{subtotal.toFixed(2)}</span>
+            </div>
+            {discountAmt > 0 && (
+              <div className="flex justify-between text-sm text-red-400">
+                <span>{discountLabel}</span>
+                <span>-৳{discountAmt.toFixed(2)}</span>
+              </div>
+            )}
+            {taxAmt > 0 && (
+              <div className="flex justify-between text-sm text-slate-400">
+                <span>Tax ({tax}%)</span>
+                <span>+৳{taxAmt.toFixed(2)}</span>
+              </div>
+            )}
+            <div className="flex justify-between text-base font-bold text-white border-t border-[#2a2d3e] pt-1.5">
+              <span>Total</span>
+              <span className="text-green-400">৳{total.toFixed(2)}</span>
+            </div>
           </div>
 
+          {/* Action buttons */}
           <div className="flex gap-2">
-            <button onClick={handleSave} disabled={saving || cart.length === 0} className="flex-1 flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-40 text-white py-2.5 rounded-xl text-sm font-medium transition-colors">
+            <button
+              onClick={handleSave} disabled={saving || cart.length === 0}
+              className="flex-1 flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-40 text-white py-2.5 rounded-xl text-sm font-medium transition-colors"
+            >
               <Save size={15} />{saving ? "Saving..." : "Save Bill"}
             </button>
             {savedBill && (
@@ -292,12 +390,7 @@ export default function BillingPage() {
           <table>
             <thead>
               <tr>
-                <th>#</th>
-                <th>Product</th>
-                <th>Qty</th>
-                <th>Unit</th>
-                <th>Price</th>
-                <th>Total</th>
+                <th>#</th><th>Product</th><th>Qty</th><th>Unit</th><th>Price</th><th>Total</th>
               </tr>
             </thead>
             <tbody>
@@ -315,8 +408,12 @@ export default function BillingPage() {
           </table>
           <div className="totals">
             <div className="totals-row"><span>Subtotal</span><span>৳{subtotal.toFixed(2)}</span></div>
-            {discount > 0 && <div className="totals-row"><span>Discount ({discount}%)</span><span>-৳{discountAmt.toFixed(2)}</span></div>}
-            {tax > 0 && <div className="totals-row"><span>Tax ({tax}%)</span><span>+৳{taxAmt.toFixed(2)}</span></div>}
+            {discountAmt > 0 && (
+              <div className="totals-row"><span>{discountLabel}</span><span>-৳{discountAmt.toFixed(2)}</span></div>
+            )}
+            {taxAmt > 0 && (
+              <div className="totals-row"><span>Tax ({tax}%)</span><span>+৳{taxAmt.toFixed(2)}</span></div>
+            )}
             <div className="totals-row grand"><span>TOTAL</span><span>৳{total.toFixed(2)}</span></div>
           </div>
           <div className="footer">

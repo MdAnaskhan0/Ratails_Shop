@@ -17,12 +17,6 @@
       "name": "Dairy",
       "description": "Milk, cheese and dairy products",
       "createdAt": "2024-01-01"
-    },
-    {
-      "id": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "name": "Eletronics",
-      "description": "Eletronics",
-      "createdAt": "2026-06-05T05:32:55.747Z"
     }
   ],
   "subcategories": [
@@ -53,27 +47,6 @@
       "name": "Milk",
       "description": "Fresh and UHT milk",
       "createdAt": "2024-01-01"
-    },
-    {
-      "id": "5a59bf27-a6f0-4cd6-9125-856d29c4b07b",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "name": "Monitor",
-      "description": "Monitor",
-      "createdAt": "2026-06-05T05:33:14.018Z"
-    },
-    {
-      "id": "3c7aba53-c32f-46a3-89b3-323b43c15694",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "name": "Ram",
-      "description": "Ram",
-      "createdAt": "2026-06-05T05:33:27.110Z"
-    },
-    {
-      "id": "256b494a-a4e4-458e-a179-0cd758cd2a0e",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "name": "SSD",
-      "description": "SSD",
-      "createdAt": "2026-06-05T05:33:39.851Z"
     }
   ],
   "brands": [
@@ -100,24 +73,6 @@
       "name": "Local Brand",
       "description": "Local products",
       "createdAt": "2024-01-01"
-    },
-    {
-      "id": "1da03cc9-0ac6-4f01-91c4-9289b076f4e6",
-      "name": "Adata",
-      "description": "Adata",
-      "createdAt": "2026-06-05T05:34:39.065Z"
-    },
-    {
-      "id": "efaffcf4-c8cc-4480-b591-f6785f6f1461",
-      "name": "Team",
-      "description": "Team",
-      "createdAt": "2026-06-05T05:34:52.082Z"
-    },
-    {
-      "id": "2c8bb591-449a-4395-a5b3-2c330425951c",
-      "name": "PC Power",
-      "description": "PC Power",
-      "createdAt": "2026-06-05T05:35:11.811Z"
     }
   ],
   "products": [
@@ -134,7 +89,7 @@
       "unit": "pcs",
       "weight": null,
       "dimensions": null,
-      "stock": 144,
+      "stock": 135,
       "minStock": 20,
       "barcode": "123456789",
       "createdAt": "2024-01-01"
@@ -152,445 +107,61 @@
       "unit": "litre",
       "weight": "1kg",
       "dimensions": null,
-      "stock": 56,
+      "stock": 43,
       "minStock": 10,
       "barcode": "987654321",
       "createdAt": "2024-01-01"
-    },
-    {
-      "id": "prod3",
-      "name": "Sprite 500ml",
-      "categoryId": "cat1",
-      "subcategoryId": "sub1",
-      "brandId": "brand1",
-      "sku": "SP-500",
-      "description": "Lemon-lime carbonated drink",
-      "price": 40,
-      "costPrice": 30,
-      "unit": "pcs",
-      "weight": null,
-      "dimensions": null,
-      "stock": 116,
-      "minStock": 20,
-      "barcode": "123456790",
-      "createdAt": "2024-01-15"
-    },
-    {
-      "id": "prod4",
-      "name": "Pepsi 500ml",
-      "categoryId": "cat1",
-      "subcategoryId": "sub1",
-      "brandId": "brand2",
-      "sku": "PE-500",
-      "description": "Pepsi cola soft drink",
-      "price": 38,
-      "costPrice": 28,
-      "unit": "pcs",
-      "weight": null,
-      "dimensions": null,
-      "stock": 197,
-      "minStock": 25,
-      "barcode": "123456791",
-      "createdAt": "2024-01-20"
-    },
-    {
-      "id": "prod5",
-      "name": "Mountain Dew 500ml",
-      "categoryId": "cat1",
-      "subcategoryId": "sub1",
-      "brandId": "brand2",
-      "sku": "MD-500",
-      "description": "Citrus flavored soda",
-      "price": 42,
-      "costPrice": 32,
-      "unit": "pcs",
-      "weight": null,
-      "dimensions": null,
-      "stock": 88,
-      "minStock": 15,
-      "barcode": "123456792",
-      "createdAt": "2024-02-01"
-    },
-    {
-      "id": "prod6",
-      "name": "Orange Juice 1L",
-      "categoryId": "cat1",
-      "subcategoryId": "sub2",
-      "brandId": "brand3",
-      "sku": "OJ-1L",
-      "description": "Fresh orange juice",
-      "price": 120,
-      "costPrice": 90,
-      "unit": "litre",
-      "weight": "1kg",
-      "dimensions": null,
-      "stock": 41,
-      "minStock": 10,
-      "barcode": "123456793",
-      "createdAt": "2024-02-10"
-    },
-    {
-      "id": "prod7",
-      "name": "Apple Juice 1L",
-      "categoryId": "cat1",
-      "subcategoryId": "sub2",
-      "brandId": "brand3",
-      "sku": "AJ-1L",
-      "description": "Clear apple juice",
-      "price": 115,
-      "costPrice": 85,
-      "unit": "litre",
-      "weight": "1kg",
-      "dimensions": null,
-      "stock": 52,
-      "minStock": 10,
-      "barcode": "123456794",
-      "createdAt": "2024-02-15"
-    },
-    {
-      "id": "prod8",
-      "name": "Mango Juice 500ml",
-      "categoryId": "cat1",
-      "subcategoryId": "sub2",
-      "brandId": "brand4",
-      "sku": "MJ-500",
-      "description": "Local mango juice",
-      "price": 50,
-      "costPrice": 35,
-      "unit": "pcs",
-      "weight": null,
-      "dimensions": null,
-      "stock": 95,
-      "minStock": 20,
-      "barcode": "123456795",
-      "createdAt": "2024-03-01"
-    },
-    {
-      "id": "prod9",
-      "name": "Lays Classic Chips 50g",
-      "categoryId": "cat2",
-      "subcategoryId": "sub3",
-      "brandId": "brand2",
-      "sku": "LC-50",
-      "description": "Potato chips salted",
-      "price": 30,
-      "costPrice": 20,
-      "unit": "pcs",
-      "weight": "50g",
-      "dimensions": null,
-      "stock": 289,
-      "minStock": 50,
-      "barcode": "123456796",
-      "createdAt": "2024-03-10"
-    },
-    {
-      "id": "prod10",
-      "name": "Kurkure Masala 60g",
-      "categoryId": "cat2",
-      "subcategoryId": "sub3",
-      "brandId": "brand2",
-      "sku": "KM-60",
-      "description": "Corn snack spicy",
-      "price": 20,
-      "costPrice": 15,
-      "unit": "pcs",
-      "weight": "60g",
-      "dimensions": null,
-      "stock": 247,
-      "minStock": 40,
-      "barcode": "123456797",
-      "createdAt": "2024-03-15"
-    },
-    {
-      "id": "prod11",
-      "name": "Cheese Slice 200g",
-      "categoryId": "cat3",
-      "subcategoryId": "sub4",
-      "brandId": "brand3",
-      "sku": "CHS-200",
-      "description": "Processed cheese slices",
-      "price": 180,
-      "costPrice": 140,
-      "unit": "pcs",
-      "weight": "200g",
-      "dimensions": null,
-      "stock": 34,
-      "minStock": 10,
-      "barcode": "123456798",
-      "createdAt": "2024-04-01"
-    },
-    {
-      "id": "prod12",
-      "name": "Yogurt 500g",
-      "categoryId": "cat3",
-      "subcategoryId": "sub4",
-      "brandId": "brand4",
-      "sku": "YG-500",
-      "description": "Plain yogurt",
-      "price": 65,
-      "costPrice": 45,
-      "unit": "pcs",
-      "weight": "500g",
-      "dimensions": null,
-      "stock": 70,
-      "minStock": 15,
-      "barcode": "123456799",
-      "createdAt": "2024-04-10"
-    },
-    {
-      "id": "prod13",
-      "name": "Butter 100g",
-      "categoryId": "cat3",
-      "subcategoryId": "sub4",
-      "brandId": "brand3",
-      "sku": "BTR-100",
-      "description": "Salted butter",
-      "price": 95,
-      "costPrice": 70,
-      "unit": "pcs",
-      "weight": "100g",
-      "dimensions": null,
-      "stock": 55,
-      "minStock": 10,
-      "barcode": "123456800",
-      "createdAt": "2024-04-20"
-    },
-    {
-      "id": "prod14",
-      "name": "24-inch LED Monitor",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "subcategoryId": "5a59bf27-a6f0-4cd6-9125-856d29c4b07b",
-      "brandId": "2c8bb591-449a-4395-a5b3-2c330425951c",
-      "sku": "MON-24",
-      "description": "Full HD 75Hz monitor",
-      "price": 8500,
-      "costPrice": 7000,
-      "unit": "pcs",
-      "weight": "3.5kg",
-      "dimensions": "54x32x5cm",
-      "stock": 12,
-      "minStock": 3,
-      "barcode": "123456801",
-      "createdAt": "2026-06-05T06:00:00.000Z"
-    },
-    {
-      "id": "prod15",
-      "name": "27-inch Curved Monitor",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "subcategoryId": "5a59bf27-a6f0-4cd6-9125-856d29c4b07b",
-      "brandId": "2c8bb591-449a-4395-a5b3-2c330425951c",
-      "sku": "MON-27C",
-      "description": "144Hz curved gaming monitor",
-      "price": 15500,
-      "costPrice": 13000,
-      "unit": "pcs",
-      "weight": "5kg",
-      "dimensions": "61x36x6cm",
-      "stock": 2,
-      "minStock": 2,
-      "barcode": "123456802",
-      "createdAt": "2026-06-05T06:05:00.000Z"
-    },
-    {
-      "id": "prod16",
-      "name": "8GB DDR4 RAM",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "subcategoryId": "3c7aba53-c32f-46a3-89b3-323b43c15694",
-      "brandId": "1da03cc9-0ac6-4f01-91c4-9289b076f4e6",
-      "sku": "RAM-8GD4",
-      "description": "3200MHz desktop RAM",
-      "price": 2200,
-      "costPrice": 1800,
-      "unit": "pcs",
-      "weight": "50g",
-      "dimensions": "13x3x1cm",
-      "stock": 42,
-      "minStock": 10,
-      "barcode": "123456803",
-      "createdAt": "2026-06-05T06:10:00.000Z"
-    },
-    {
-      "id": "prod17",
-      "name": "16GB DDR4 RAM",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "subcategoryId": "3c7aba53-c32f-46a3-89b3-323b43c15694",
-      "brandId": "efaffcf4-c8cc-4480-b591-f6785f6f1461",
-      "sku": "RAM-16GD4",
-      "description": "3600MHz RGB RAM",
-      "price": 4200,
-      "costPrice": 3500,
-      "unit": "pcs",
-      "weight": "60g",
-      "dimensions": "13x3x1cm",
-      "stock": 30,
-      "minStock": 5,
-      "barcode": "123456804",
-      "createdAt": "2026-06-05T06:15:00.000Z"
-    },
-    {
-      "id": "prod18",
-      "name": "512GB NVMe SSD",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "subcategoryId": "256b494a-a4e4-458e-a179-0cd758cd2a0e",
-      "brandId": "1da03cc9-0ac6-4f01-91c4-9289b076f4e6",
-      "sku": "SSD-512N",
-      "description": "PCIe Gen3 x4 SSD",
-      "price": 3800,
-      "costPrice": 3100,
-      "unit": "pcs",
-      "weight": "30g",
-      "dimensions": "8x2x0.5cm",
-      "stock": 24,
-      "minStock": 5,
-      "barcode": "123456805",
-      "createdAt": "2026-06-05T06:20:00.000Z"
-    },
-    {
-      "id": "prod19",
-      "name": "1TB NVMe SSD",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "subcategoryId": "256b494a-a4e4-458e-a179-0cd758cd2a0e",
-      "brandId": "efaffcf4-c8cc-4480-b591-f6785f6f1461",
-      "sku": "SSD-1TN",
-      "description": "PCIe Gen4 x4 SSD",
-      "price": 6500,
-      "costPrice": 5400,
-      "unit": "pcs",
-      "weight": "35g",
-      "dimensions": "8x2x0.5cm",
-      "stock": 18,
-      "minStock": 3,
-      "barcode": "123456806",
-      "createdAt": "2026-06-05T06:25:00.000Z"
-    },
-    {
-      "id": "prod20",
-      "name": "250GB SATA SSD",
-      "categoryId": "1c51ab24-98ff-4223-a0a8-7bb225099341",
-      "subcategoryId": "256b494a-a4e4-458e-a179-0cd758cd2a0e",
-      "brandId": "2c8bb591-449a-4395-a5b3-2c330425951c",
-      "sku": "SSD-250S",
-      "description": "2.5-inch SATA SSD",
-      "price": 2200,
-      "costPrice": 1700,
-      "unit": "pcs",
-      "weight": "45g",
-      "dimensions": "10x7x0.7cm",
-      "stock": 40,
-      "minStock": 10,
-      "barcode": "123456807",
-      "createdAt": "2026-06-05T06:30:00.000Z"
     }
   ],
   "bills": [
     {
-      "id": "f56a4adb-ceb0-4bd7-8ce4-db65b730f3a9",
-      "billNumber": "BILL-286969",
+      "id": "81b459e9-30e3-4426-bf76-b9a1a19beee8",
+      "billNumber": "BILL-079962",
+      "customerName": "Anis",
+      "customerPhone": "0164448802",
+      "items": [
+        {
+          "productId": "prod2",
+          "productName": "Fresh Milk 1L",
+          "quantity": 14,
+          "unit": "litre",
+          "price": 85,
+          "total": 1190
+        },
+        {
+          "productId": "prod1",
+          "productName": "Coca-Cola 500ml",
+          "quantity": 12,
+          "unit": "pcs",
+          "price": 40,
+          "total": 480
+        }
+      ],
+      "subtotal": 1670,
+      "discountValue": 50,
+      "discountType": "flat",
+      "discountAmt": 50,
+      "tax": 0,
+      "taxAmt": 0,
+      "total": 1620,
+      "paymentMethod": "cash",
+      "note": "",
+      "discount": 0,
+      "createdAt": "2026-06-05T10:57:59.964Z"
+    },
+    {
+      "id": "28320a29-1166-4aa1-8568-f8f52bffa3d3",
+      "billNumber": "BILL-100428",
       "customerName": "",
       "customerPhone": "",
       "items": [
         {
           "productId": "prod1",
           "productName": "Coca-Cola 500ml",
-          "quantity": 1,
+          "quantity": 3,
           "unit": "pcs",
           "price": 40,
-          "total": 40
-        },
-        {
-          "productId": "prod2",
-          "productName": "Fresh Milk 1L",
-          "quantity": 1,
-          "unit": "litre",
-          "price": 85,
-          "total": 85
-        },
-        {
-          "productId": "prod3",
-          "productName": "Sprite 500ml",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 40,
-          "total": 40
-        },
-        {
-          "productId": "prod4",
-          "productName": "Pepsi 500ml",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 38,
-          "total": 38
-        },
-        {
-          "productId": "prod6",
-          "productName": "Orange Juice 1L",
-          "quantity": 1,
-          "unit": "litre",
-          "price": 120,
           "total": 120
-        },
-        {
-          "productId": "prod7",
-          "productName": "Apple Juice 1L",
-          "quantity": 1,
-          "unit": "litre",
-          "price": 115,
-          "total": 115
-        },
-        {
-          "productId": "prod8",
-          "productName": "Mango Juice 500ml",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 50,
-          "total": 50
-        },
-        {
-          "productId": "prod9",
-          "productName": "Lays Classic Chips 50g",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 30,
-          "total": 30
-        },
-        {
-          "productId": "prod10",
-          "productName": "Kurkure Masala 60g",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 20,
-          "total": 20
-        },
-        {
-          "productId": "prod11",
-          "productName": "Cheese Slice 200g",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 180,
-          "total": 180
-        }
-      ],
-      "subtotal": 718,
-      "discount": 0,
-      "tax": 5,
-      "total": 753.9,
-      "paymentMethod": "cash",
-      "note": "",
-      "createdAt": "2026-06-05T05:44:46.969Z"
-    },
-    {
-      "id": "7b4c4b19-b029-40b8-9e4c-395942533ebd",
-      "billNumber": "BILL-347804",
-      "customerName": "Robin",
-      "customerPhone": "01586953236",
-      "items": [
-        {
-          "productId": "prod1",
-          "productName": "Coca-Cola 500ml",
-          "quantity": 5,
-          "unit": "pcs",
-          "price": 40,
-          "total": 200
         },
         {
           "productId": "prod2",
@@ -599,180 +170,23 @@
           "unit": "litre",
           "price": 85,
           "total": 255
-        },
-        {
-          "productId": "prod3",
-          "productName": "Sprite 500ml",
-          "quantity": 3,
-          "unit": "pcs",
-          "price": 40,
-          "total": 120
-        },
-        {
-          "productId": "prod4",
-          "productName": "Pepsi 500ml",
-          "quantity": 2,
-          "unit": "pcs",
-          "price": 38,
-          "total": 76
-        },
-        {
-          "productId": "prod5",
-          "productName": "Mountain Dew 500ml",
-          "quantity": 2,
-          "unit": "pcs",
-          "price": 42,
-          "total": 84
-        },
-        {
-          "productId": "prod6",
-          "productName": "Orange Juice 1L",
-          "quantity": 3,
-          "unit": "litre",
-          "price": 120,
-          "total": 360
-        },
-        {
-          "productId": "prod7",
-          "productName": "Apple Juice 1L",
-          "quantity": 2,
-          "unit": "litre",
-          "price": 115,
-          "total": 230
-        },
-        {
-          "productId": "prod8",
-          "productName": "Mango Juice 500ml",
-          "quantity": 4,
-          "unit": "pcs",
-          "price": 50,
-          "total": 200
-        },
-        {
-          "productId": "prod9",
-          "productName": "Lays Classic Chips 50g",
-          "quantity": 10,
-          "unit": "pcs",
-          "price": 30,
-          "total": 300
-        },
-        {
-          "productId": "prod10",
-          "productName": "Kurkure Masala 60g",
-          "quantity": 2,
-          "unit": "pcs",
-          "price": 20,
-          "total": 40
-        },
-        {
-          "productId": "prod11",
-          "productName": "Cheese Slice 200g",
-          "quantity": 5,
-          "unit": "pcs",
-          "price": 180,
-          "total": 900
-        },
-        {
-          "productId": "prod12",
-          "productName": "Yogurt 500g",
-          "quantity": 10,
-          "unit": "pcs",
-          "price": 65,
-          "total": 650
         }
       ],
-      "subtotal": 3415,
-      "discount": 0,
+      "subtotal": 375,
+      "discountValue": 5,
+      "discountType": "percent",
+      "discountAmt": 18.75,
       "tax": 0,
-      "total": 3415,
+      "taxAmt": 0,
+      "total": 356.25,
       "paymentMethod": "cash",
       "note": "",
-      "createdAt": "2026-06-05T05:45:47.804Z"
-    },
-    {
-      "id": "1503f5eb-2d2c-4dd3-90fd-8c33b3c8d33f",
-      "billNumber": "BILL-373153",
-      "customerName": "Md. Anas Khan",
-      "customerPhone": "01537191012",
-      "items": [
-        {
-          "productId": "prod14",
-          "productName": "24-inch LED Monitor",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 8500,
-          "total": 8500
-        },
-        {
-          "productId": "prod16",
-          "productName": "8GB DDR4 RAM",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 2200,
-          "total": 2200
-        },
-        {
-          "productId": "prod18",
-          "productName": "512GB NVMe SSD",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 3800,
-          "total": 3800
-        }
-      ],
-      "subtotal": 14500,
       "discount": 5,
-      "tax": 0,
-      "total": 13775,
-      "paymentMethod": "cash",
-      "note": "",
-      "createdAt": "2026-06-05T05:46:13.153Z"
-    },
-    {
-      "id": "4534c696-a0d1-4da0-9d4f-9bcd36ed63ac",
-      "billNumber": "BILL-434844",
-      "customerName": "Rupom",
-      "customerPhone": "01811871886",
-      "items": [
-        {
-          "productId": "prod15",
-          "productName": "27-inch Curved Monitor",
-          "quantity": 5,
-          "unit": "pcs",
-          "price": 15500,
-          "total": 77500
-        }
-      ],
-      "subtotal": 77500,
-      "discount": 10,
-      "tax": 0,
-      "total": 69750,
-      "paymentMethod": "cash",
-      "note": "",
-      "createdAt": "2026-06-05T05:47:14.844Z"
-    },
-    {
-      "id": "ae1c6630-e134-46e6-a920-4534f36d078d",
-      "billNumber": "BILL-490562",
-      "customerName": "Md. Anis",
-      "customerPhone": "0164448802",
-      "items": [
-        {
-          "productId": "prod15",
-          "productName": "27-inch Curved Monitor",
-          "quantity": 1,
-          "unit": "pcs",
-          "price": 15500,
-          "total": 15500
-        }
-      ],
-      "subtotal": 15500,
-      "discount": 0,
-      "tax": 0,
-      "total": 15500,
-      "paymentMethod": "cash",
-      "note": "",
-      "createdAt": "2026-06-05T05:48:10.562Z"
+      "createdAt": "2026-06-05T10:58:20.428Z"
     }
-  ]
+  ],
+  "user": {
+    "username": "admin",
+    "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9"
+  }
 }
